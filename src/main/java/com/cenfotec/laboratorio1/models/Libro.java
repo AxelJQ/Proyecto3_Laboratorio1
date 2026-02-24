@@ -15,7 +15,7 @@ public class Libro {
     private String autor;
 
     @Column(unique = true, nullable = false)
-    private Long isbn;
+    private String isbn;
 
     private Integer cantidadDisponible;
 
