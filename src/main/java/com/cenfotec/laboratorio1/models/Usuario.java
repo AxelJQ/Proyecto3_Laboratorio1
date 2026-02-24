@@ -3,6 +3,8 @@ package com.cenfotec.laboratorio1.models;
 import com.cenfotec.laboratorio1.models.enums.RolEnum;
 import jakarta.persistence.*;
 import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -14,11 +16,14 @@ import java.util.SimpleTimeZone;
 
 @Table(name = "usuario")
 @Entity
+@Getter
+@Setter
 public class Usuario implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String nombre;
 
     @Column(unique = true, nullable = false)
