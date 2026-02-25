@@ -10,4 +10,6 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
     List<Prestamo> findByUsuario_CedulaAndEstado(String cedula, EstadoEnum estado);
 
     List<Prestamo> findByLibro_IdAndEstado(Long libroId, EstadoEnum estado);
+
+    Long countByUsuario_CedulaAndEstado(String cedula, EstadoEnum estado);
 }

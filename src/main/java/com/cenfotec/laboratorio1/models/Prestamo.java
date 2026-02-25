@@ -2,11 +2,15 @@ package com.cenfotec.laboratorio1.models;
 
 import com.cenfotec.laboratorio1.models.enums.EstadoEnum;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Table(name = "prestamo")
 @Entity
+@Getter
+@Setter
 public class Prestamo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
