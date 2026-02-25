@@ -18,11 +18,13 @@ public class LibroService {
 
     public ResponseEntity<?> getAllLibros() {
         List<Libro> libros = libroRepository.findAll();
+
         return ResponseEntity.ok(libros);
     }
 
     public ResponseEntity<?> getLibroById(Long id) {
         Libro libro = libroRepository.findById(id).orElseThrow(() -> new RuntimeException("Libro no encontrado"));
+
         return ResponseEntity.ok(libro);
     }
 
@@ -31,6 +33,7 @@ public class LibroService {
         if (libros.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No se encontraron libros con ese título");
         }
+
         return ResponseEntity.ok(libros);
     }
 
@@ -38,6 +41,7 @@ public class LibroService {
         if (libroRepository.findByIsbn(libro.getIsbn()).isPresent()) {
             return  ResponseEntity.status(HttpStatus.CONFLICT).body("Ya existe un libro con ese ISBN");
         }
+
         return ResponseEntity.status(HttpStatus.CREATED).body(libroRepository.save(libro));
     }
 

@@ -13,4 +13,6 @@ public interface LibroRepository extends JpaRepository<Libro, Long> {
     List<Libro> findByTituloContainingIgnoreCase(String titulo);
 
     Optional<Libro> findByIsbn(String isbn);
+
+    Long id(Long id);
 }
