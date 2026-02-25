@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UsuarioService {
     @Autowired
@@ -16,6 +18,12 @@ public class UsuarioService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    public ResponseEntity<?> getUsuarios() {
+        List<Usuario> usuarios = usuarioRepository.findAll();
+
+        return ResponseEntity.ok(usuarios);
+    }
 
     public ResponseEntity<?> registrarUsuario(Usuario usuario) {
         if (usuarioRepository.findByCedula(usuario.getCedula()).isPresent()) {
