@@ -15,7 +15,7 @@ public class AuthController {
     @Autowired
     UsuarioService usuarioService;
 
-    @PostMapping
+    @PostMapping("/registro")
     public ResponseEntity<?> registrarUsuario(@RequestBody Usuario usuario) {
         return usuarioService.registrarUsuario(usuario);
     }
